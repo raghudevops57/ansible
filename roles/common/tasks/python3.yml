@@ -19,7 +19,7 @@
     line: "uid = {{app_user.uid}}"
 
 - name: Update INI file - GROUP ID
-  replace:
+  lineinfile:
     path: /home/roboshop/{{COMPONENT}}/{{COMPONENT}}.ini
     regexp: "^gid"
     line: "gid = {{app_user.group}}"
