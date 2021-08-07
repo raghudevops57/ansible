@@ -2,8 +2,7 @@
   copy:
     src: set-hostname.sh
     dest: /bin/set-hostname
-    mode: 0755
-    # u-rwx, g-rx, o-rx
-    
+    mode: u+rwx,g+rx,o+rx
+
 - name: Setup HostName
   shell: set-hostname {{COMPONENT}}
