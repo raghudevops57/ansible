@@ -17,7 +17,7 @@ resource "aws_instance" "instances" {
   instance_type               = "t3.micro"
   vpc_security_group_ids    = ["sg-0d00b6b80c9e9b60c"]
     tags                      = {
-      Name                    = element(var.COMPONENTS, count.index)
+      Name                    = "${element(var.COMPONENTS, count.index)}-${var.ENV}"
     }
 }
 
@@ -30,7 +30,7 @@ resource "aws_instance" "instances" {
 
 resource "aws_route53_record" "records" {
   count                     = local.LENGTH
-  name                      = element(var.COMPONENTS, count.index)
+  name                      = "${element(var.COMPONENTS, count.index)}-${var.ENV}"
   type                      = "A"
   zone_id                   = "Z00458692YJCZCCSC0W6X"
   ttl                       = 300
@@ -48,6 +48,6 @@ locals {
 resource "local_file" "inventory-file" {
   //content     = "[FRONTEND]\n${aws_instance.instances.*.private_ip[9]}\n[PAYMENT]\n${aws_instance.instances.*.private_ip[8]}\n[SHIPPING]\n${aws_instance.instances.*.private_ip[7]}\n[USER]\n${aws_instance.instances.*.private_ip[6]}\n[CATALOGUE]\n${aws_instance.instances.*.private_ip[5]}\n[CART]\n${aws_instance.instances.*.private_ip[4]}\n[REDIS]\n${aws_instance.instances.*.private_ip[3]}\n[RABBITMQ]\n${aws_instance.instances.*.private_ip[2]}\n[MONGODB]\n${aws_instance.instances.*.private_ip[1]}\n[MYSQL]\n${aws_instance.instances.*.private_ip[0]}\n"
   content     = "[FRONTEND]\n${aws_instance.instances.*.private_ip[9]}\n[PAYMENT]\n${aws_instance.instances.*.private_ip[8]}\n[SHIPPING]\n${aws_instance.instances.*.private_ip[7]}\n[USER]\n${aws_instance.instances.*.private_ip[6]}\n[CATALOGUE]\n${aws_instance.instances.*.private_ip[5]}\n[CART]\n${aws_instance.instances.*.private_ip[4]}\n[REDIS]\n${aws_instance.instances.*.private_ip[3]}\n[RABBITMQ]\n${aws_instance.instances.*.private_ip[2]}\n[MONGODB]\n${aws_instance.instances.*.private_ip[1]}\n[MYSQL]\n${aws_instance.instances.*.private_ip[0]}\n"
-  filename    = "/tmp/inv-roboshop"
+  filename    = "/tmp/inv-roboshop-${var.ENV}"
 }
 
