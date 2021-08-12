@@ -14,8 +14,8 @@
 
     - name: Copy Node Exporter to /opt
       copy:
-        src: /tmp/{{ NODE_EXPORTER_URL | split('/') | last | regex_replace('.tar.gz', '') }}
-        dest: /opt/node_exporter
+        src: /tmp/{{ NODE_EXPORTER_URL | split('/') | last | regex_replace('.tar.gz', '') }}/
+        dest: /opt/node_exporter/
         remote_src: yes
 
 - name: Setup Node Exporter Service
@@ -27,7 +27,7 @@
   systemd:
     name: node_exporter
     state: started
-    
+
 
 
 #URL=$(curl -L -s https://prometheus.io/download/  | grep tar | grep node_exporter | grep linux-amd64  | sed -e "s|>| |g" -e 's|<| |g' -e 's|"| |g' |xargs -n1 | grep ^http)
