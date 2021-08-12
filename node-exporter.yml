@@ -1,5 +1,6 @@
 - name: Playbook for node exporter
   hosts: local
+  become: yes
   tasks:
     - name: Import a role
       import_role:
