@@ -18,6 +18,16 @@
         dest: /opt/node_exporter
         remote_src: yes
 
+- name: Setup Node Exporter Service
+  copy:
+    src: node_exporter.service
+    dest: /etc/systemd/system/node_exporter.service
+
+- name: Start Node Exporter Service
+  systemd:
+    name: node_exporter
+    state: started
+    
 
 
 #URL=$(curl -L -s https://prometheus.io/download/  | grep tar | grep node_exporter | grep linux-amd64  | sed -e "s|>| |g" -e 's|<| |g' -e 's|"| |g' |xargs -n1 | grep ^http)
