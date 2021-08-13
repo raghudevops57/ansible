@@ -68,7 +68,7 @@ resource "aws_route53_record" "db-records" {
 //}
 
 locals {
-  COMPONENTS = concat(var.DB_COMPONENTS, var.APP_COMPONENTS)
+  COMPONENTS = concat(aws_instance.db-instances.*.private_ip, aws_instance.app-instances.*.private_ip)
 }
 
 resource "local_file" "inventory-file" {
