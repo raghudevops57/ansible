@@ -1,9 +1,9 @@
 filebeat.inputs:
   - type: log
     enabled: true
-    {% if STRUCTURED == "true" %}
+{% if STRUCTURED == "true" %}
     json.keys_under_root: true
-    {% endif %}
+{% endif %}
     paths:
       - {{LOG_FILE}}
 
