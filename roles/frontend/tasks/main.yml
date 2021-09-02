@@ -37,7 +37,7 @@
 
 - name: Update roboshop configuration file for LB
   template:
-    src: roboshop.conf
+    src: roboshop-lb.conf
     dest: /etc/nginx/default.d/roboshop.conf
   when: COMPONENT is defined
 
