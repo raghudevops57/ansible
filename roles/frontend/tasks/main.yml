@@ -24,7 +24,6 @@
   file:
     path: /usr/share/nginx/html/
     state: directory
-  become_user: roboshop
   when:  APP_VERSION is defined
 
 - name: Download and Extract content
