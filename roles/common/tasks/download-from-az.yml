@@ -37,6 +37,6 @@
 
 - name: Download Artifacts
   shell: az artifacts universal download --organization "https://dev.azure.com/DevOps-Batches/" --project 5b93308d-e2c9-400f-912e-5901c6d6b927 --scope project --feed "batch57" --name {{COMPONENT}} --version {{APP_VERSION}} --path .
-#  args:
-#    chdir: /home/roboshop/{{COMPONENT}}
+  args:
+    chdir: /home/roboshop/{{COMPONENT}}
 
