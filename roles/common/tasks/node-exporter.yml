@@ -27,5 +27,6 @@
   systemd:
     name: node_exporter
     state: started
-
+    enabled: yes
+    
 
