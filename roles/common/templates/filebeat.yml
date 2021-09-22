@@ -19,7 +19,7 @@ filebeat.inputs:
     include_lines: ['^\[']
 {% endif %}
 output.logstash:
-  hosts: ["172.31.45.145:5044"]
+  hosts: ["elk.roboshop.internal:5044"]
 
 ### Following are defaults
 processors:
